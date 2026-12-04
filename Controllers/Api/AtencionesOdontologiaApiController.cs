@@ -53,9 +53,76 @@ public class AtencionesOdontologiaApiController : ApiControllerBase
         if (!await _context.Diagnosticos.AnyAsync(d => d.Id == req.DiagnosticoId))
             return BadRequest(new { error = "Diagnóstico no válido." });
 
+        // Solo corresponde resolver o validar la obra social cuando el profesional
+        // no marcó "sin obra social": si la marcó, no registró ninguna, así que no
+        // hay nada que preservar ni motivo para rechazar la atención.
+        var nuevaObraSocialId = req.NuevaObraSocialId;
+        if (!req.SinObraSocial)
+        {
+            if (nuevaObraSocialId == null && !string.IsNullOrWhiteSpace(req.NuevaObraSocial))
+            {
+                nuevaObraSocialId = await ResolverObraSocialPorNombre(_context, req.NuevaObraSocial);
+                if (nuevaObraSocialId == null)
+                    return BadRequest(new { error = $"La obra social '{req.NuevaObraSocial.Trim()}' no figura en el padrón. Actualizá la aplicación para seleccionarla de la lista." });
+            }
+
+            if (nuevaObraSocialId != null &&
+                !await _context.ObrasSociales.AnyAsync(o => o.Id == nuevaObraSocialId && !o.IsDeleted))
+            {
+                return BadRequest(new { error = "La obra social indicada no existe o fue dada de baja." });
+            }
+        }
+
         var ahora = DateTime.Now;
-        var edad = ahora.Year - paciente.FechaNacimiento.Year;
-        if (paciente.FechaNacimiento.DayOfYear > ahora.DayOfYear) edad--;
+
+        // La fecha clínica es la de captura en el teléfono (la app puede haber
+        // sincronizado días después); la edad se calcula a esa misma fecha, que
+        // es la que corresponde al acto asistencial.
+        var fechaAtencion = ResolverFechaAtencion(req.FechaRegistroLocal, ahora);
+
+        // Guarda de reenvío (idempotencia).
+        //
+        // Si el servidor ya grabó esta atención pero la respuesta se perdió en el
+        // camino (corte de red, timeout, la app cerrada), el teléfono la deja
+        // PENDIENTE y la vuelve a enviar en el próximo barrido. Sin esta guarda el
+        // reintento crearía una segunda fila: la misma atención duplicada en la
+        // historia clínica, que es un error clínico, no cosmético.
+        //
+        // La clave es (paciente, profesional, institución, fecha de captura). No
+        // hace falta una clave generada por el cliente porque la app ya manda
+        // `fechaRegistroLocal` y en un reenvío manda exactamente la misma: el
+        // instante de captura identifica el acto asistencial. Dos atenciones
+        // distintas del mismo paciente con el mismo profesional no pueden haberse
+        // registrado en el mismo instante.
+        //
+        // Solo aplica si la fecha de captura se respetó tal cual. Si
+        // ResolverFechaAtencion la descartó (no vino, o el reloj del teléfono
+        // estaba desfasado) la fecha pasa a ser la del servidor, que cambia entre
+        // reintentos y no sirve como clave: en ese caso se sigue de largo y la
+        // atención se crea, porque es preferible un duplicado detectable a
+        // descartar una atención real por una coincidencia de otra cosa.
+        //
+        // La consulta incluye a propósito las atenciones con IsDeleted: si un
+        // administrador la dio de baja, el reintento no debe resucitarla — basta
+        // con informarle al teléfono que ya llegó.
+        if (req.FechaRegistroLocal != null && fechaAtencion == req.FechaRegistroLocal.Value)
+        {
+            var idExistente = await _context.AtencionesOdontologia
+                .Where(a => a.PacienteId == req.PacienteId
+                         && a.UsuarioId == UsuarioId
+                         && a.InstitucionId == InstitucionId!.Value
+                         && a.Fecha == fechaAtencion)
+                .Select(a => (int?)a.Id)
+                .FirstOrDefaultAsync();
+
+            // 200 y no 201: no se creó nada, se devuelve la que ya estaba. La app
+            // lo trata igual (mira 2xx + el id) y la marca SINCRONIZADO.
+            if (idExistente != null)
+                return Ok(new { id = idExistente.Value });
+        }
+
+        var edad = fechaAtencion.Year - paciente.FechaNacimiento.Year;
+        if (paciente.FechaNacimiento.DayOfYear > fechaAtencion.DayOfYear) edad--;
 
         var odo = req.Odontograma ?? new();
 
@@ -69,7 +136,8 @@ public class AtencionesOdontologiaApiController : ApiControllerBase
 
         var atencion = new AtencionOdontologia
         {
-            Fecha = ahora,
+            Fecha = fechaAtencion,
+            FechaSincronizacion = ahora,
             PacienteId = req.PacienteId,
             InstitucionId = InstitucionId!.Value,   // del token
             UsuarioId = UsuarioId,                   // del token
@@ -89,9 +157,9 @@ public class AtencionesOdontologiaApiController : ApiControllerBase
             OdontogramaEstados = estados
         };
 
-        if (!req.SinObraSocial && !string.IsNullOrWhiteSpace(req.NuevaObraSocial))
-            paciente.ObraSocial = req.NuevaObraSocial.Trim();
-        else if (!req.SinObraSocial && string.IsNullOrEmpty(paciente.ObraSocial))
+        if (!req.SinObraSocial && nuevaObraSocialId != null)
+            paciente.ObraSocialId = nuevaObraSocialId;
+        else if (!req.SinObraSocial && paciente.ObraSocialId == null)
             atencion.SinObraSocial = true;
 
         _context.AtencionesOdontologia.Add(atencion);

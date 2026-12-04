@@ -39,6 +39,9 @@ namespace AtencionesApp.Migrations
                     b.Property<DateTime>("Fecha")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<DateTime?>("FechaSincronizacion")
+                        .HasColumnType("datetime(6)");
+
                     b.Property<int>("InstitucionId")
                         .HasColumnType("int");
 
@@ -89,6 +92,9 @@ namespace AtencionesApp.Migrations
                         .HasColumnType("tinyint(1)");
 
                     b.Property<DateTime>("Fecha")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime?>("FechaSincronizacion")
                         .HasColumnType("datetime(6)");
 
                     b.Property<int>("InstitucionId")
@@ -5192,6 +5198,818 @@ namespace AtencionesApp.Migrations
                         });
                 });
 
+            modelBuilder.Entity("AtencionesApp.Models.Entities.ObraSocial", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Nombre")
+                        .IsUnique();
+
+                    b.ToTable("ObrasSociales");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            IsDeleted = false,
+                            Nombre = "(PAMI) INSTITUTO NACIONAL DE SERVICIOS SOCIALES PARA JUBILADOS Y PENSIONADOS"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            IsDeleted = false,
+                            Nombre = "(DOSEP) O.S.P. SAN LUIS"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            IsDeleted = false,
+                            Nombre = "(OSFATUN) OBRA SOCIAL DE LA FEDERACION ARGENTINA DEL TRABAJADOR DE LAS UNIVERSIDADES NACIONALES"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            IsDeleted = false,
+                            Nombre = "Programa Sumar San Luis"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            IsDeleted = false,
+                            Nombre = "(OSECAC) OBRA SOCIAL DE LOS EMPLEADOS DE COMERCIO Y ACTIVIDADES CIVILES"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            IsDeleted = false,
+                            Nombre = "(OSPM) OBRA SOCIAL DEL PERSONAL MOSAISTA"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            IsDeleted = false,
+                            Nombre = "(OSFATLYF) OBRA SOCIAL DE LA FEDERACION ARGENTINA DE TRABAJADORES DE LUZ Y FUERZA"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            IsDeleted = false,
+                            Nombre = "O.S.P. BUENOS AIRES (IOMA)"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            IsDeleted = false,
+                            Nombre = "O.S.P. SANTA CRUZ"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            IsDeleted = false,
+                            Nombre = "(OSCE) OBRA SOCIAL DE CERAMISTAS"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            IsDeleted = false,
+                            Nombre = "O.S.P. SAN JUAN"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            IsDeleted = false,
+                            Nombre = "OBRA SOCIAL CONDUCTORES DE TRANSPORTE COLECTIVO DE PASAJEROS"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            IsDeleted = false,
+                            Nombre = "O.S.P. MENDOZA"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            IsDeleted = false,
+                            Nombre = "OBRA SOCIAL DE TRABAJADORES SOCIOS DE LA ASOCIACION MUTUAL DEL PERSONAL JERARQUICO DE BANCOS OFICIALES NACIONALES-JERARQUICOS SALUD-"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            IsDeleted = false,
+                            Nombre = "(OSMATA) OBRA SOCIAL DEL SINDICATO DE MECANICOS Y AFINES DEL TRANSPORTE AUTOMOTOR"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            IsDeleted = false,
+                            Nombre = "(OSVVRA) OBRA SOCIAL DE VIAJANTES VENDEDORES DE LA REPUBLICA ARGENTINA. (ANDAR)"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            IsDeleted = false,
+                            Nombre = "(OSPEDYC) OBRA SOCIAL DEL PERSONAL DE ENTIDADES DEPORTIVAS Y CIVILES"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            IsDeleted = false,
+                            Nombre = "OBRA SOCIAL DE GUINCHEROS Y MAQUINISTAS DE GRUAS MOVILES"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            IsDeleted = false,
+                            Nombre = "(OSCOEMA) OBRA SOCIAL DE LA CONFEDERACION DE OBREROS Y EMPLEADOS MUNICIPALES ARGENTINA ( OSCOEMA )"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            IsDeleted = false,
+                            Nombre = "(O.S.PERS.A.A.M.S.) OBRA SOCIAL DEL PERSONAL ASOCIADO A ASOCIACION MUTUAL SANCOR"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            IsDeleted = false,
+                            Nombre = "(OSPIA) OBRA SOCIAL DEL PERSONAL DE LA INDUSTRIA DE LA ALIMENTACION"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            IsDeleted = false,
+                            Nombre = "O.S.P. CATAMARCA (OSEP)"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            IsDeleted = false,
+                            Nombre = "(OSMEDICA) OBRA SOCIAL DE LOS MEDICOS DE LA CIUDAD DE BUENOS AIRES"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            IsDeleted = false,
+                            Nombre = "O.S.P. RIO NEGRO (IPROSS)"
+                        },
+                        new
+                        {
+                            Id = 25,
+                            IsDeleted = false,
+                            Nombre = "(OSDE) OBRA SOCIAL DE EJECUTIVOS Y DEL PERSONAL DE DIRECCION DE EMPRESAS"
+                        },
+                        new
+                        {
+                            Id = 26,
+                            IsDeleted = false,
+                            Nombre = "(OSIM) OBRA SOCIAL DEL PERSONAL DE DIRECCION DE LA INDUSTRIA METALURGICAY DEMAS ACTIVIDADES EMPRESARIAS"
+                        },
+                        new
+                        {
+                            Id = 27,
+                            IsDeleted = false,
+                            Nombre = "(OSUTHGRA) OBRA SOCIAL DE LA UNION DE TRABAJADORES DEL TURISMO, HOTELEROS Y GASTRONOMICOS DE LA REPUBLICA ARGENTINA"
+                        },
+                        new
+                        {
+                            Id = 28,
+                            IsDeleted = false,
+                            Nombre = "(ASE) OBRA SOCIAL DEL PERSONAL DE DIRECCION ACCION SOCIAL DE EMPRESARIOS (A:S:E.)"
+                        },
+                        new
+                        {
+                            Id = 29,
+                            IsDeleted = false,
+                            Nombre = "(DOSPU) Dirección de Obra Social para el Personal Universitario"
+                        },
+                        new
+                        {
+                            Id = 30,
+                            IsDeleted = false,
+                            Nombre = "(OSPCN) OBRA SOCIAL UNION PERSONAL DE LA UNION DEL PERSONAL CIVIL DE LA NACION"
+                        },
+                        new
+                        {
+                            Id = 31,
+                            IsDeleted = false,
+                            Nombre = "(OSPECON) OBRA SOCIAL DEL PERSONAL DE LA CONSTRUCCION"
+                        },
+                        new
+                        {
+                            Id = 32,
+                            IsDeleted = false,
+                            Nombre = "(OSPAT) OBRA SOCIAL DEL PERSONAL DE LA ACTIVIDAD DEL TURF"
+                        },
+                        new
+                        {
+                            Id = 33,
+                            IsDeleted = false,
+                            Nombre = "(OSME) OBRA SOCIAL PARA EL PERSONAL DEL MINISTERIO DE ECONOMIA Y DE OBRAS Y SERVICIOS PUBLICOS"
+                        },
+                        new
+                        {
+                            Id = 34,
+                            IsDeleted = false,
+                            Nombre = "(OSTES) OBRA SOCIAL DE TRABAJADORES DE ESTACIONES DE SERVICIO"
+                        },
+                        new
+                        {
+                            Id = 35,
+                            IsDeleted = false,
+                            Nombre = "(OSPRERA) OBRA SOCIAL DEL PERSONAL RURAL Y ESTIBADORES DE LA REPUBLICA ARGENTINA"
+                        },
+                        new
+                        {
+                            Id = 36,
+                            IsDeleted = false,
+                            Nombre = "ASOCIACIÓN MUTUAL MÉDICA VILLA MARÍA"
+                        },
+                        new
+                        {
+                            Id = 37,
+                            IsDeleted = false,
+                            Nombre = "GALENO ARGENTINA S.A."
+                        },
+                        new
+                        {
+                            Id = 38,
+                            IsDeleted = false,
+                            Nombre = "MEDIFÉ ASOCIACIÓN CIVIL"
+                        },
+                        new
+                        {
+                            Id = 39,
+                            IsDeleted = false,
+                            Nombre = "(OSPAP) OBRA SOCIAL DEL PERSONAL DE LA ACTIVIDAD PERFUMISTA"
+                        },
+                        new
+                        {
+                            Id = 40,
+                            IsDeleted = false,
+                            Nombre = "(OSSEG) OBRA SOCIAL DE LA ACTIVIDAD DE SEGUROS, REASEGUROS, CAPITALIZACION Y AHORRO Y PRESTAMO PARA LA VIVIENDA"
+                        },
+                        new
+                        {
+                            Id = 41,
+                            IsDeleted = false,
+                            Nombre = "(OSPACA) OBRA SOCIAL DEL PERSONAL DEL AUTOMOVIL CLUB ARGENTINO"
+                        },
+                        new
+                        {
+                            Id = 42,
+                            IsDeleted = false,
+                            Nombre = "(OSTPBA) OBRA SOCIAL DE TRABAJADORES DE PRENSA DE BUENOS AIRES"
+                        },
+                        new
+                        {
+                            Id = 43,
+                            IsDeleted = false,
+                            Nombre = "(OSPLAD) OBRA SOCIAL PARA LA ACTIVIDAD DOCENTE"
+                        },
+                        new
+                        {
+                            Id = 44,
+                            IsDeleted = false,
+                            Nombre = "(OSMMEDT) OBRA SOCIAL DE MANDOS MEDIOS DE TELECOMUNICACIONES EN LA REPUBLICA ARGENTINA Y MERCOSUR"
+                        },
+                        new
+                        {
+                            Id = 45,
+                            IsDeleted = false,
+                            Nombre = "(OSPESGYPE) OBRA SOCIAL DEL PERSONAL DE ESTACIONES DE SERVICIO, GARAGES, PLAYAS DE ESTACIONAMIENTO Y LAVADEROS AUTOMATICOS"
+                        },
+                        new
+                        {
+                            Id = 46,
+                            IsDeleted = false,
+                            Nombre = "OBRA SOCIAL DE CONDUCTORES CAMIONEROS Y PERSONAL DEL TRANSPORTE AUTOMOTOR DE CARGAS"
+                        },
+                        new
+                        {
+                            Id = 47,
+                            IsDeleted = false,
+                            Nombre = "(OSMISS) OBRA SOCIAL DE MINISTROS, SECRETARIOS Y SUBSECRETARIOS"
+                        },
+                        new
+                        {
+                            Id = 48,
+                            IsDeleted = false,
+                            Nombre = "(OSPEP) OBRA SOCIAL DEL PERSONAL DE LA ENSEÑANZA PRIVADA"
+                        },
+                        new
+                        {
+                            Id = 49,
+                            IsDeleted = false,
+                            Nombre = "(OSPIP) OBRA SOCIAL DEL PERSONAL DE LA INDUSTRIA DEL PLASTICO"
+                        },
+                        new
+                        {
+                            Id = 50,
+                            IsDeleted = false,
+                            Nombre = "(IOSFA) INSTITUTO DE OBRA SOCIAL DE LAS FUERZAS ARMADAS"
+                        },
+                        new
+                        {
+                            Id = 51,
+                            IsDeleted = false,
+                            Nombre = "(FEDECAMARAS) OBRA SOCIAL DE LA FEDERACION DE CAMARAS Y CENTROS COMERCIALES ZONALES DE LA REPUBLICA ARGENTINA (FEDECAMARAS),"
+                        },
+                        new
+                        {
+                            Id = 52,
+                            IsDeleted = false,
+                            Nombre = "(OSPIDA) OBRA SOCIAL DEL PERSONAL DE IMPRENTA, DIARIOS Y AFINES"
+                        },
+                        new
+                        {
+                            Id = 53,
+                            IsDeleted = false,
+                            Nombre = "(OSPROTURA) OBRA SOCIAL PROFESIONALES DEL TURF DE LA REPUBLICA ARGENTINA"
+                        },
+                        new
+                        {
+                            Id = 54,
+                            IsDeleted = false,
+                            Nombre = "(OSDOP) OBRA SOCIAL DE DOCENTES PARTICULARES"
+                        },
+                        new
+                        {
+                            Id = 55,
+                            IsDeleted = false,
+                            Nombre = "(OSALARA) OBRA SOCIAL DE AGENTES DE LOTERIAS Y AFINES DE LA REPUBLICA ARGENTINA"
+                        },
+                        new
+                        {
+                            Id = 56,
+                            IsDeleted = false,
+                            Nombre = "(OSPACP) OBRA SOCIAL DEL PERSONAL AUXILIAR DE CASAS PARTICULARES"
+                        },
+                        new
+                        {
+                            Id = 57,
+                            IsDeleted = false,
+                            Nombre = "O.S.P. SANTA FE (IAPOSS)"
+                        },
+                        new
+                        {
+                            Id = 58,
+                            IsDeleted = false,
+                            Nombre = "OBRA SOCIAL DELPERSONAL DE LA INDUSTRIA GRAFICA DE LA PROVINCIA DE CORDOBA"
+                        },
+                        new
+                        {
+                            Id = 59,
+                            IsDeleted = false,
+                            Nombre = "(OSDEPYM) OBRA SOCIAL DE EMPRESARIOS, PROFESIONALES Y MONOTRIBUTISTAS"
+                        },
+                        new
+                        {
+                            Id = 60,
+                            IsDeleted = false,
+                            Nombre = "(OSPATCA) OBRA SOCIAL DEL PERSONAL ADMINISTRATIVO Y TECNICO DE LA CONSTRUCCION Y AFINES"
+                        },
+                        new
+                        {
+                            Id = 61,
+                            IsDeleted = false,
+                            Nombre = "(OSFE) OBRA SOCIAL FERROVIARIA"
+                        },
+                        new
+                        {
+                            Id = 62,
+                            IsDeleted = false,
+                            Nombre = "(UPFPARA) OBRA SOCIAL DEL PERSONAL DE FABRICAS DE PINTURA"
+                        },
+                        new
+                        {
+                            Id = 63,
+                            IsDeleted = false,
+                            Nombre = "(OSPIT) OBRA SOCIAL DEL PERSONAL DE LA INDUSTRIA TEXTIL"
+                        },
+                        new
+                        {
+                            Id = 64,
+                            IsDeleted = false,
+                            Nombre = "(O.S.A.M.) OBRA SOCIAL DE LA ACTIVIDAD MINERA"
+                        },
+                        new
+                        {
+                            Id = 65,
+                            IsDeleted = false,
+                            Nombre = "SWISS MEDICAL S.A."
+                        },
+                        new
+                        {
+                            Id = 66,
+                            IsDeleted = false,
+                            Nombre = "O.S.P. CIUDAD AUT. DE BUENOS AIRES OBSBA"
+                        },
+                        new
+                        {
+                            Id = 67,
+                            IsDeleted = false,
+                            Nombre = "(OSUOMRA) OBRA SOCIAL DE LA UNION OBRERA METALURGICA DE LA REPUBLICA ARGENTINA"
+                        },
+                        new
+                        {
+                            Id = 68,
+                            IsDeleted = false,
+                            Nombre = "(PFA) SUPERINTENDENCIA DEL BIENESTAR POLICIA FEDERAL ARGENTINA"
+                        },
+                        new
+                        {
+                            Id = 69,
+                            IsDeleted = false,
+                            Nombre = "PREVENCIÓN SALUD S.A."
+                        },
+                        new
+                        {
+                            Id = 70,
+                            IsDeleted = false,
+                            Nombre = "O.S.P. LA RIOJA"
+                        },
+                        new
+                        {
+                            Id = 71,
+                            IsDeleted = false,
+                            Nombre = "OBRA SOCIAL DE LA CAMARA DE EMPRESARIOS DE AGENCIAS DE REMISES DE ARGENTINA"
+                        },
+                        new
+                        {
+                            Id = 72,
+                            IsDeleted = false,
+                            Nombre = "ASOCIACION MUTUAL SANCOR"
+                        },
+                        new
+                        {
+                            Id = 73,
+                            IsDeleted = false,
+                            Nombre = "ASOCIACION MUTUAL DEL PERSONAL JERARQUICO DE BANCOS OFICIALES NACIONALES"
+                        },
+                        new
+                        {
+                            Id = 74,
+                            IsDeleted = false,
+                            Nombre = "OBRA SOCIAL PROGRAMAS MEDICOS SOCIEDAD ARGENTINA DE CONSULTORIA MUTUAL"
+                        },
+                        new
+                        {
+                            Id = 75,
+                            IsDeleted = false,
+                            Nombre = "ROI SA"
+                        },
+                        new
+                        {
+                            Id = 76,
+                            IsDeleted = false,
+                            Nombre = "(OSSIMRA) OBRA SOCIAL DE LOS SUPERVISORES DE LA INDUSTRIA METALMECANICA DE LA REPUBLICA ARGENTINA"
+                        },
+                        new
+                        {
+                            Id = 77,
+                            IsDeleted = false,
+                            Nombre = "OBRA SOCIAL DEL PERSONAL DE LA FEDERACION DE SINDICATOS DE LA INDUSTRIA QUIMICA Y PETROQUIMICA"
+                        },
+                        new
+                        {
+                            Id = 78,
+                            IsDeleted = false,
+                            Nombre = "CIRCULO MUTUAL DE SUBOFICIALES RETIRADOS DE LA POLICIA FEDERAL ARGENTINA"
+                        },
+                        new
+                        {
+                            Id = 79,
+                            IsDeleted = false,
+                            Nombre = "(OSEIV) OBRA SOCIAL DE EMPLEADOS DE LA INDUSTRIA DEL VIDRIO"
+                        },
+                        new
+                        {
+                            Id = 80,
+                            IsDeleted = false,
+                            Nombre = "(OSPEDICI) OBRA SOCIAL DEL PERSONAL DE DISTRIBUIDORAS CINEMATOGRAFICAS DE LA R.A."
+                        },
+                        new
+                        {
+                            Id = 81,
+                            IsDeleted = false,
+                            Nombre = "(OSPF) OBRA SOCIAL DEL PERSONAL DE FARMACIA"
+                        },
+                        new
+                        {
+                            Id = 82,
+                            IsDeleted = false,
+                            Nombre = "(OSITAC) OBRA SOCIAL DE LA INDUSTRIA DEL TRANSPORTEAUTOMOTOR DE CORDOBA"
+                        },
+                        new
+                        {
+                            Id = 83,
+                            IsDeleted = false,
+                            Nombre = "(OSETRA) OBRA SOCIAL DE EMPLEADOS DEL TABACO DE LA REPUBLICA ARGENTINA"
+                        },
+                        new
+                        {
+                            Id = 84,
+                            IsDeleted = false,
+                            Nombre = "(OSPIV) OBRA SOCIAL DEL PERSONAL DE LA INDUSTRIA DEL VESTIDO"
+                        },
+                        new
+                        {
+                            Id = 85,
+                            IsDeleted = false,
+                            Nombre = "(OSPS MERCEDES) OBRA SOCIAL DEL PERSONAL SUPERIOR MERCEDES BENZ ARGENTINA"
+                        },
+                        new
+                        {
+                            Id = 86,
+                            IsDeleted = false,
+                            Nombre = "(OSSACRA) OBRA SOCIAL DE LA ASOCIACION CIVIL PROSINDICATO DE AMAS DE CASA DE LA REPUBLICA ARGENTINA"
+                        },
+                        new
+                        {
+                            Id = 87,
+                            IsDeleted = false,
+                            Nombre = "(OSEMM) OBRA SOCIAL DE EMPLEADOS DE LA MARINA MERCANTE"
+                        },
+                        new
+                        {
+                            Id = 88,
+                            IsDeleted = false,
+                            Nombre = "NOBIS SA"
+                        },
+                        new
+                        {
+                            Id = 89,
+                            IsDeleted = false,
+                            Nombre = "AVALIAN SALUD Y BIENESTAR COOPERATIVA LIMITADA EX ACA SALUD COOPERATIVA DE PRESTACION DE SERVICIOS MEDICO ASISTENCIALES LTDA"
+                        },
+                        new
+                        {
+                            Id = 90,
+                            IsDeleted = false,
+                            Nombre = "(OSCEP) OBRA SOCIAL DE CAPATACES ESTIBADORES PORTUARIOS"
+                        },
+                        new
+                        {
+                            Id = 91,
+                            IsDeleted = false,
+                            Nombre = "O.S.P. CORDOBA (APROSS)"
+                        },
+                        new
+                        {
+                            Id = 92,
+                            IsDeleted = false,
+                            Nombre = "ASOCIACION SOCORROS MUTUOS FUERZAS ARMADAS"
+                        },
+                        new
+                        {
+                            Id = 93,
+                            IsDeleted = false,
+                            Nombre = "(OSMITA) OBRA SOCIAL MUTUALIDAD INDUSTRIAL TEXTIL ARGENTINA"
+                        },
+                        new
+                        {
+                            Id = 94,
+                            IsDeleted = false,
+                            Nombre = "(OSPTV) OBRA SOCIAL DEL PERSONAL DE TELEVISION"
+                        },
+                        new
+                        {
+                            Id = 95,
+                            IsDeleted = false,
+                            Nombre = "(OSPSIP) OBRA SOCIAL DEL PERSONAL DE SEGURIDAD COMERCIAL, INDUSTRIAL E INVESTIGACIONES PRIVADAS"
+                        },
+                        new
+                        {
+                            Id = 96,
+                            IsDeleted = false,
+                            Nombre = "(O.S.A.M.O.C) OBRA SOCIAL ASOCIACION MUTUAL DE LOS OBREROS CATOLICOS PADRE FEDERICO GROTE"
+                        },
+                        new
+                        {
+                            Id = 97,
+                            IsDeleted = false,
+                            Nombre = "MEDICINA PREPAGA HOMINIS S.A."
+                        },
+                        new
+                        {
+                            Id = 98,
+                            IsDeleted = false,
+                            Nombre = "OMINT S.A. DE SERVICIOS"
+                        },
+                        new
+                        {
+                            Id = 99,
+                            IsDeleted = false,
+                            Nombre = "OBRA SOCIAL DE LA FEDERACION GREMIAL DEL PERSONAL DE LA INDUSTRIA DE LA CARNE Y SUS DERIVADOS"
+                        },
+                        new
+                        {
+                            Id = 100,
+                            IsDeleted = false,
+                            Nombre = "(OSPE) OBRA SOCIAL DE PETROLEROS"
+                        },
+                        new
+                        {
+                            Id = 101,
+                            IsDeleted = false,
+                            Nombre = "(OSUTI) OBRA SOCIAL DE LA UNION DE TRABAJADORES DEL INSTITUTO NACIONAL DE SERVICIOS SOCIALES PARA JUBILADOS Y PENSIONADOS DE LA REPUBLICA ARGENTINA"
+                        },
+                        new
+                        {
+                            Id = 102,
+                            IsDeleted = false,
+                            Nombre = "OBRA SOCIAL DE PATRONES DE CABOTAJE DE RIOS Y PUERTOS"
+                        },
+                        new
+                        {
+                            Id = 103,
+                            IsDeleted = false,
+                            Nombre = "BRAMED S.R.L."
+                        },
+                        new
+                        {
+                            Id = 104,
+                            IsDeleted = false,
+                            Nombre = "O.S.P. TUCUMAN (IPSST)"
+                        },
+                        new
+                        {
+                            Id = 105,
+                            IsDeleted = false,
+                            Nombre = "SCIS"
+                        },
+                        new
+                        {
+                            Id = 106,
+                            IsDeleted = false,
+                            Nombre = "(OSPEP) OBRA SOCIAL DEL PERSONAL DE PANADERIAS"
+                        },
+                        new
+                        {
+                            Id = 107,
+                            IsDeleted = false,
+                            Nombre = "(OSFFENTOS) OBRA SOCIAL FEDERAL DE LA FEDERACION NACIONAL DE TRABAJADORES DE OBRAS SANITARIAS"
+                        },
+                        new
+                        {
+                            Id = 108,
+                            IsDeleted = false,
+                            Nombre = "(OSBA) OBRA SOCIAL SERVICIOS SOCIALES BANCARIOS"
+                        },
+                        new
+                        {
+                            Id = 109,
+                            IsDeleted = false,
+                            Nombre = "OBRA SOCIAL DEL PERSONAL JERARQUICO DEL TRANSPORTE AUTOMOTOR DE PASAJEROS DE CORDOBA Y AFINES"
+                        },
+                        new
+                        {
+                            Id = 110,
+                            IsDeleted = false,
+                            Nombre = "(OSPADEP) OBRA SOCIAL DEL PERSONAL DE AERONAVEGACION DE ENTES PRIVADOS"
+                        },
+                        new
+                        {
+                            Id = 111,
+                            IsDeleted = false,
+                            Nombre = "OBRA SOCIAL DE EMPLEADOS Y PERSONAL JERARQUICODE LA ACTIVIDAD DELNEUMATICO ARGENTINO DE NEUMATICOS GOOD YEAR SRL"
+                        },
+                        new
+                        {
+                            Id = 112,
+                            IsDeleted = false,
+                            Nombre = "OBRA SOCIAL DE TRABAJADORES VIALES Y AFINES DE LA REPUBLICA ARGENTINA"
+                        },
+                        new
+                        {
+                            Id = 113,
+                            IsDeleted = false,
+                            Nombre = "(OSDIC) OBRA SOCIAL DEL PERSONAL DIRECTIVO DE LA INDUSTRIA DE LA CONSTRUCCION"
+                        },
+                        new
+                        {
+                            Id = 114,
+                            IsDeleted = false,
+                            Nombre = "(OSPAGA) OBRA SOCIAL DEL PERSONAL DE AGUAS GASEOSAS Y AFINES"
+                        },
+                        new
+                        {
+                            Id = 115,
+                            IsDeleted = false,
+                            Nombre = "(OSPESA) OBRA SOCIAL DEL PERSONAL DE SOCIEDADES DE AUTORES Y AFINES"
+                        },
+                        new
+                        {
+                            Id = 116,
+                            IsDeleted = false,
+                            Nombre = "(OSPOCE) OBRA SOCIAL DEL PERSONAL DEL ORGANISMO DE CONTROL EXTERNO"
+                        },
+                        new
+                        {
+                            Id = 117,
+                            IsDeleted = false,
+                            Nombre = "(OSPIF) OBRA SOCIAL DEL PERSONAL DE LA INDUSTRIA DEL FOSFORO, ENCENDIDO Y AFINES"
+                        },
+                        new
+                        {
+                            Id = 118,
+                            IsDeleted = false,
+                            Nombre = "(OSCHOCA) OBRA SOCIAL DE CHOFERES DE CAMIONES"
+                        },
+                        new
+                        {
+                            Id = 119,
+                            IsDeleted = false,
+                            Nombre = "(OSADEF) OBRA SOCIAL DE LAS ASOCIACIONES DE EMPLEADOS DE FARMACIA"
+                        },
+                        new
+                        {
+                            Id = 120,
+                            IsDeleted = false,
+                            Nombre = "(OSPERYH) OBRA SOCIAL DEL PERSONAL DE EDIFICIOS DE RENTA Y HORIZONTAL DE LA CIUDAD AUTONOMA DE BUENOS AIRESY GRAN BUENOS AIRES"
+                        },
+                        new
+                        {
+                            Id = 121,
+                            IsDeleted = false,
+                            Nombre = "OBRA SOCIAL ACEROS PARANA"
+                        },
+                        new
+                        {
+                            Id = 122,
+                            IsDeleted = false,
+                            Nombre = "(OSFYB) OBRA SOCIAL DE FARMACEUTICOS Y BIOQUIMICOS"
+                        },
+                        new
+                        {
+                            Id = 123,
+                            IsDeleted = false,
+                            Nombre = "OBRA SOCIAL PARA EL PERSONAL DE EMPRESAS DE LIMPIEZA, SERVICIOS Y MAESTRANZA DE MENDOZA"
+                        },
+                        new
+                        {
+                            Id = 124,
+                            IsDeleted = false,
+                            Nombre = "(OSPPRA) OBRA SOCIAL DEL PERSONAL DE PRENSA DE LA REPUBLICA ARGENTINA"
+                        },
+                        new
+                        {
+                            Id = 125,
+                            IsDeleted = false,
+                            Nombre = "(OSPES) OBRA SOCIAL PARA EL PERSONAL DE ESTACIONES DE SERVICIO, GARAGES, PLAYAS DE ESTACIONAMIENTO, LAVADEROS AUTOMATICOS Y GOMERIAS DE LA REPUBLICA ARGENTINA"
+                        },
+                        new
+                        {
+                            Id = 126,
+                            IsDeleted = false,
+                            Nombre = "(OSPM) OBRA SOCIAL DEL PERSONAL DE MAESTRANZA"
+                        },
+                        new
+                        {
+                            Id = 127,
+                            IsDeleted = false,
+                            Nombre = "GALENO CONSULTING GROUP S. A."
+                        },
+                        new
+                        {
+                            Id = 128,
+                            IsDeleted = false,
+                            Nombre = "MEDICUS SOCIEDAD ANONIMA DE ASISTENCIA MEDICA Y CIENTIFICA"
+                        },
+                        new
+                        {
+                            Id = 129,
+                            IsDeleted = false,
+                            Nombre = "(OSPSA) OBRA SOCIAL DEL PERSONAL DE LA SANIDAD ARGENTINA"
+                        },
+                        new
+                        {
+                            Id = 130,
+                            IsDeleted = false,
+                            Nombre = "(OSPA) OBRA SOCIAL DEL PERSONAL AERONAUTICO"
+                        },
+                        new
+                        {
+                            Id = 131,
+                            IsDeleted = false,
+                            Nombre = "MUTUAL MEDICA RIO CUARTO"
+                        });
+                });
+
             modelBuilder.Entity("AtencionesApp.Models.Entities.OdontogramaEstado", b =>
                 {
                     b.Property<int>("Id")
@@ -5253,8 +6071,8 @@ namespace AtencionesApp.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
-                    b.Property<string>("ObraSocial")
-                        .HasColumnType("longtext");
+                    b.Property<int?>("ObraSocialId")
+                        .HasColumnType("int");
 
                     b.Property<string>("Sexo")
                         .IsRequired()
@@ -5264,6 +6082,8 @@ namespace AtencionesApp.Migrations
                         .HasColumnType("longtext");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ObraSocialId");
 
                     b.ToTable("Pacientes");
                 });
@@ -6093,7 +6913,7 @@ namespace AtencionesApp.Migrations
                             Email = "admin@salud.com",
                             IsDeleted = false,
                             Nombre = "Admin",
-                            PasswordHash = "AQAAAAIAAYagAAAAEMduexmbmaQzeVReOtghpa66H8TllOfaJNeLLfYJpmD6KS6mY8oBiJN1FwgFstXc5w==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEIMT/6Yh19Xgm7OpMNQLydTmQw5WfKEx59Lgd2RRgg3i+ot14yAgDjpyD2gib/gkRA==",
                             RolId = 1
                         });
                 });
@@ -6226,6 +7046,15 @@ namespace AtencionesApp.Migrations
                     b.Navigation("AtencionOdontologia");
                 });
 
+            modelBuilder.Entity("AtencionesApp.Models.Entities.Paciente", b =>
+                {
+                    b.HasOne("AtencionesApp.Models.Entities.ObraSocial", "ObraSocial")
+                        .WithMany("Pacientes")
+                        .HasForeignKey("ObraSocialId");
+
+                    b.Navigation("ObraSocial");
+                });
+
             modelBuilder.Entity("AtencionesApp.Models.Entities.PrestacionEnfermeria", b =>
                 {
                     b.HasOne("AtencionesApp.Models.Entities.AtencionEnfermeria", "Atencion")
@@ -6325,6 +7154,11 @@ namespace AtencionesApp.Migrations
                     b.Navigation("AtencionesEnfermeria");
 
                     b.Navigation("AtencionesOdontologia");
+                });
+
+            modelBuilder.Entity("AtencionesApp.Models.Entities.ObraSocial", b =>
+                {
+                    b.Navigation("Pacientes");
                 });
 
             modelBuilder.Entity("AtencionesApp.Models.Entities.Paciente", b =>

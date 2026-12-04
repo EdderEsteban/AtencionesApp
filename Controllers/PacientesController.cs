@@ -23,7 +23,7 @@ public class PacientesController : Controller
     {
         ViewBag.Busqueda = q;
 
-        var query = _context.Pacientes.AsQueryable();
+        var query = _context.Pacientes.Include(p => p.ObraSocial).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(q))
         {
@@ -72,8 +72,13 @@ public class PacientesController : Controller
 
     // GET: /Pacientes/Create
     [Authorize(Roles = "Administrador,Enfermero,Odontólogo")]
-    public IActionResult Create()
+    public async Task<IActionResult> Create()
     {
+        ViewBag.ObrasSociales = await _context.ObrasSociales
+            .Where(o => !o.IsDeleted)
+            .OrderBy(o => o.Nombre)
+            .ToListAsync();
+
         return View(new PacienteFormViewModel());
     }
 
@@ -83,6 +88,11 @@ public class PacientesController : Controller
     [Authorize(Roles = "Administrador,Enfermero,Odontólogo")]
     public async Task<IActionResult> Create(PacienteFormViewModel vm)
     {
+        ViewBag.ObrasSociales = await _context.ObrasSociales
+            .Where(o => !o.IsDeleted)
+            .OrderBy(o => o.Nombre) 
+            .ToListAsync();
+
         if (!ModelState.IsValid)
             return View(vm);
 
@@ -102,7 +112,7 @@ public class PacientesController : Controller
             Sexo = vm.Sexo,
             Domicilio = vm.Domicilio?.Trim(),
             Telefono = vm.Telefono?.Trim(),
-            ObraSocial = vm.ObraSocial?.Trim()
+            ObraSocialId = vm.ObraSocialId
         };
 
         _context.Pacientes.Add(paciente);
@@ -120,6 +130,14 @@ public class PacientesController : Controller
         if (paciente == null)
             return NotFound();
 
+        // Se incluye la obra social actual del paciente aunque esté dada de baja,
+        // para que una edición ajena a la obra social no se la borre.
+        var obraSocialActual = paciente.ObraSocialId;
+        ViewBag.ObrasSociales = await _context.ObrasSociales
+            .Where(o => !o.IsDeleted || o.Id == obraSocialActual)
+            .OrderBy(o => o.Nombre)
+            .ToListAsync();
+
         var vm = new PacienteFormViewModel
         {
             Id = paciente.Id,
@@ -130,7 +148,7 @@ public class PacientesController : Controller
             Sexo = paciente.Sexo,
             Domicilio = paciente.Domicilio,
             Telefono = paciente.Telefono,
-            ObraSocial = paciente.ObraSocial
+            ObraSocialId = paciente.ObraSocialId
         };
 
         return View(vm);
@@ -142,6 +160,14 @@ public class PacientesController : Controller
     [Authorize(Roles = "Administrador,Enfermero,Odontólogo")]
     public async Task<IActionResult> Edit(int id, PacienteFormViewModel vm)
     {
+        // Igual que en el GET: la obra social elegida sigue en la lista aunque
+        // esté dada de baja, para no perderla al volver por un error de validación.
+        var obraSocialActual = vm.ObraSocialId;
+        ViewBag.ObrasSociales = await _context.ObrasSociales
+            .Where(o => !o.IsDeleted || o.Id == obraSocialActual)
+            .OrderBy(o => o.Nombre)
+            .ToListAsync();
+
         if (!ModelState.IsValid)
             return View(vm);
 
@@ -164,7 +190,7 @@ public class PacientesController : Controller
         paciente.Sexo = vm.Sexo;
         paciente.Domicilio = vm.Domicilio?.Trim();
         paciente.Telefono = vm.Telefono?.Trim();
-        paciente.ObraSocial = vm.ObraSocial?.Trim();
+        paciente.ObraSocialId = vm.ObraSocialId;
 
         await _context.SaveChangesAsync();
 
@@ -176,6 +202,7 @@ public class PacientesController : Controller
     public async Task<IActionResult> Details(int id)
     {
         var paciente = await _context.Pacientes
+            .Include(p => p.ObraSocial)
             .Include(p => p.AtencionesEnfermeria)
                 .ThenInclude(a => a.Prestaciones)
                     .ThenInclude(pr => pr.TipoPrestacion)
